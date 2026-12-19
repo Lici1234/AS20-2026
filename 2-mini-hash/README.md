@@ -13,7 +13,7 @@ Lösenorden består av **11 siffror [0-9]**. Det ger 10^11 = 100 miljarder möjl
 
 ## Så här gjorde jag
 1. Körde `hash.py` och testade korta lösenord mot CrackStation för att hitta var rainbow tables slutar fungera.
-2. Skapade `safe-hash.py` med tre ändringar: 11 siffror och 10 lösenord, `random` → `secrets` (kryptografiskt säker slump), och ren utskrift med bara hasharna.
+2. Skapade `safe-hash.py` med tre ändringar: 11 siffror och 10 lösenord, bytte `random` till `secrets` (kryptografiskt säker slump), och att programmet skriver ut enbart hasharna (en per rad). Utan rubriker, lösenord i klartext eller annan text, så att Hashcat kan läsa filen direkt.
 3. Sparade hasharna: `python3 safe-hash.py > my_passwords.txt`
 4. Knäckte dem med Hashcat (mask-attack, 11 siffror):
    ```
