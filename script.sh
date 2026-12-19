@@ -76,8 +76,8 @@ echo ""
 echo -e "${GREEN}[+] SÄKERHETSKONTROLL (möjliga sårbarheter)${RESET}"
 echo "[*] Vad får min användare köra som root (sudo)?"
 sudo -l 2>/dev/null
-echo "[*] SUID-filer (program som körs med ägarens rättigheter – vanlig väg till privilegie-eskalering):"
-find / -perm -4000 -type f 2>/dev/null
+echo "[*] SUID-filer (program som körs med ägarens rättigheter – vanlig väg till privilegie-eskalering, visar det 10 första raderna):"
+find / -perm -4000 -type f 2>/dev/null | head -n 10
 echo ""
 
 echo -e "${GREEN}[*] RECON SLUTFÖRD!${RESET}"
