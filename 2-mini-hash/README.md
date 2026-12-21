@@ -26,3 +26,8 @@ Hashcat knäckte **10/10** lösenord på ca 5 minuter (CPU, i en VM).
 
 ## Slutsats
 Längd ensamt räcker inte mot brute force när hashen är snabb som MD5, 11 siffror föll på några minuter. Riktiga system bör använda **långsamma** lösenordshashar som bcrypt eller Argon2, och `secrets` i stället för `random` så att slumpen blir oförutsägbar.
+
+## Pwned
+Alla 10 MD5-hashar knäcktes med Hashcat (mask-attack, 11 siffror). Try harder next time!
+
+![Pwned](pwned.png)
