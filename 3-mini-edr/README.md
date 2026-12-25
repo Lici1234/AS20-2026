@@ -9,6 +9,6 @@ om Windows Defender upptäcker och tar bort/karantänsätter den.
 2. ./get-telemetry.ps1 – hämtar Defender-loggarna (Event ID 1116 & 1117).
 
 ## Resultat
-- Hotnamn som Defender rapporterade: [t.ex. Virus:DOS/EICAR_Test_File]
-- Åtgärd: [t.ex. Quarantine / Remove]
+- Hotnamn som Defender rapporterade: Virus:DOS/EICAR_Test_File
+- Åtgärd: Karantän
 - Skärmdump: se dump.png
