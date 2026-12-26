@@ -10,7 +10,7 @@ chmod +x script.sh
 ```
 
 ## Exempel på utdata
-![Skärmdump](dump.png)# Mina script från AS20 på Frans
+![Skärmdump](dump.png)
 
 ## Privilegie-eskalering & kontroller från LinPEAS
 
