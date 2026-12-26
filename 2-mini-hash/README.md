@@ -3,7 +3,6 @@
 Den här övningen handlar om lösenordshashning och hur man knäcker svaga hashar. Jag genererar slumpmässiga sifferlösenord, hashar dem med MD5 och testar hur långa de behöver vara för att stå emot olika knäckningsmetoder.
 
 ## Filer
-- `hash.py` : genererar slumpmässiga sifferlösenord och skriver ut dem med deras MD5-hash. Använder `random`.
 - `safe-hash.py` : förbättrad version som genererar 10 st 11-siffriga lösenord och skriver ut **endast** MD5-hasharna (en per rad). Använder `secrets` i stället för `random`.
 - `crack-hash.sh` : kör Hashcat mot en hashfil med en mask-attack.
 - `my_passwords.txt` : de 10 MD5-hasharna från `safe-hash.py` (indata till Hashcat).
@@ -12,7 +11,7 @@ Den här övningen handlar om lösenordshashning och hur man knäcker svaga hash
 Lösenorden består av **11 siffror [0-9]**. Det ger 10^11 = 100 miljarder möjliga kombinationer vilket är för långt för att slås upp direkt i rainbow tables (t.ex. CrackStation), men fortfarande knäckbart med brute force i rimlig tid på en vanlig dator.
 
 ## Så här gjorde jag
-1. Körde `hash.py` och testade korta lösenord mot CrackStation för att hitta var rainbow tables slutar fungera.
+1. Gjorde ett första skript, `hash.py`, och testade korta lösenord mot CrackStation för att hitta var rainbow tables slutar fungera. Skriptet är borttaget enligt övningens instruktion.
 2. Skapade `safe-hash.py` med tre ändringar: 11 siffror och 10 lösenord, bytte `random` till `secrets` (kryptografiskt säker slump), och att programmet skriver ut enbart hasharna (en per rad). Utan rubriker, lösenord i klartext eller annan text, så att Hashcat kan läsa filen direkt.
 3. Sparade hasharna: `python3 safe-hash.py > my_passwords.txt`
 4. Knäckte dem med Hashcat (mask-attack, 11 siffror):
