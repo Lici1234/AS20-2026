@@ -19,13 +19,14 @@ RESET='\033[0m'         # återställer färgen till normal
 clear
 echo -e "${YELLOW}=================================================${RESET}"
 echo -e "${YELLOW}  Välkommen till mitt RECON-script för Linux${RESET}"
-echo -e "  Körs av: $USER | Datum: $(date '+%Y-%m-%d %H:%M:%S')"echo -e "${YELLOW}=================================================${RESET}"
+echo -e "  Körs av: $USER | Datum: $(date '+%Y-%m-%d %H:%M:%S')"
+echo -e "${YELLOW}=================================================${RESET}"
 echo ""
 
 # ============================================================
 # 1. SYSTEM & KERNEL
 # ============================================================
-# echo -e "${GREEN}[+] SYSTEMINFORMATION (OS & Kernel)${RESET}"
+echo -e "${GREEN}[+] SYSTEMINFORMATION (OS & Kernel)${RESET}"
 uname -a
 echo ""
 echo "[*] Distribution:"
@@ -78,8 +79,11 @@ echo "[*] Vad får min användare köra som root (sudo)?"
 sudo -l 2>/dev/null
 echo "[*] SUID-filer (program som körs med ägarens rättigheter – vanlig väg till privilegie-eskalering, visar det 10 första raderna):"
 find / -perm -4000 -type f 2>/dev/null | head -n 10
+# Källa: LinPEAS, 16_Writable_root_execs.sh. Där söks filer som ägs av root och som andra kan ändra.
+# Kommandot nedan är en förenklad version: find / -writable -user root -type f
 echo "[*] Skrivbara filer som ägs av root (från LinPEAS - kan utnyttjas för privilegie-eskalering, visar 10 första):"
 find / -writable -user root -type f 2>/dev/null | head -n 10
+# Källa: LinPEAS, 4_Capabilities.sh. Kommandot som hämtats: getcap -r / 2>/dev/null
 echo "[*] Capabilities på binärer (från LinPEAS - felkonfigurerade capabilities kan ge eskalering):"
 getcap -r / 2>/dev/null | head -n 10
 echo ""
