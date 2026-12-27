@@ -30,3 +30,35 @@ Längd ensamt räcker inte mot brute force när hashen är snabb som MD5, 11 sif
 Alla 10 MD5-hashar knäcktes med Hashcat (mask-attack, 11 siffror). Try harder next time!
 
 ![Pwned](pwned.png)
+
+## Bonus 2: ordlisteattack mot yescrypt med John the Ripper
+
+Skriptet `crack-shadow.sh` kör en ordlisteattack mot lösenordshashar i
+`/etc/shadow`-format, med ordlistan rockyou.
+
+### Så fungerar skriptet
+1. Tar emot en fil med shadow-poster som argument.
+2. Extraherar raderna som har en riktig hash (börjar med `$`) och hoppar över
+   låsta konton (`*` eller `!`). Resultatet sparas i en arbetsfil.
+3. Packar upp `rockyou.txt` om den inte redan är uppackad.
+4. Kör John the Ripper med ordlistan. `--format=crypt` gör att John använder
+   systemets crypt-funktion, som kan läsa yescrypt (`$y$`). Utan den känner
+   John inte igen hashen och säger "No password hashes loaded".
+5. Visar resultatet med `john --show`.
+
+### Så testade jag
+Jag skapade en testanvändare med ett svagt lösenord, hämtade dess rad ur
+`/etc/shadow` och körde skriptet. John knäckte lösenordet, som fanns i rockyou.
+
+    sudo useradd -m svaguser
+    echo 'svaguser:password' | sudo chpasswd
+    sudo grep svaguser /etc/shadow > mål.txt
+    ./crack-shadow.sh mål.txt
+
+### Om yescrypt
+`$y$` är yescrypt, en modern och minneskrävande lösenordshash. Den gör varje
+gissning långsam, vilket bromsar attacker. Men den skyddar inte mot svaga
+lösenord som finns i en ordlista, vilket den här övningen visar.
+
+Hash-filerna `mål.txt` och `hash-arbetsfil.txt` laddas inte upp, eftersom de
+innehåller lösenordshashar.
