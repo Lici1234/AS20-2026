@@ -31,6 +31,32 @@ Alla 10 MD5-hashar knäcktes med Hashcat (mask-attack, 11 siffror). Try harder n
 
 ![Pwned](pwned.png)
 
+## Bonus 1: lös SSM-utmaningen Pin 2
+
+Skriptet `solve-pin.py` hittar en 6-siffrig PIN-kod vars hash matchar utmaningens hash.
+
+### Så fungerar utmaningen
+PIN-koden hashas i webbläsaren med crypto-js. I koden var variablerna felnamngivna:
+`sha1` var i själva verket MD5 och `md5` var SHA1. Den faktiska algoritmen är därför
+SHA1(MD5(pin)). PIN-koden är 6 siffror, så det finns bara 10^6 = en miljon möjliga
+koder, en liten nyckelrymd som går att prova igenom på under en sekund.
+
+### Så fungerar skriptet
+1. Tar emot målhashen som argument (inget facit är hårdkodat).
+2. Provar alla 6-siffriga koder, 000000 till 999999.
+3. För varje kod räknar det ut SHA1 av MD5, precis som utmaningen.
+4. Skriver ut koden när hashen stämmer.
+
+### Så körde jag
+    python3 solve-pin.py 724fbb027396e86ab68c116ad40fb9b6ebba09fb
+
+Skriptet hittade rätt PIN-kod, som sedan gav CORRECT i utmaningen.
+
+### Lärdom
+En liten nyckelrymd gör att flera hashsteg inte hjälper, för man hinner prova alla
+koder. Längd och slumpmässighet skyddar mer än antalet hashvarv. Och namnen på
+variabler säger inget om vad koden gör, man måste läsa vad de tilldelas.
+
 ## Bonus 2: ordlisteattack mot yescrypt med John the Ripper
 
 Skriptet `crack-shadow.sh` kör en ordlisteattack mot lösenordshashar i
@@ -62,3 +88,5 @@ lösenord som finns i en ordlista, vilket den här övningen visar.
 
 Hash-filerna `mål.txt` och `hash-arbetsfil.txt` laddas inte upp, eftersom de
 innehåller lösenordshashar.
+
+
