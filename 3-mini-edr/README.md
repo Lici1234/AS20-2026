@@ -11,7 +11,10 @@ om Windows Defender upptäcker och tar bort/karantänsätter den.
 ## Resultat
 - Hotnamn som Defender rapporterade: Virus:DOS/EICAR_Test_File
 - Åtgärd: Karantän
-- Skärmdump: se dump.png
+
+![Skärmdump av av-test.py](dump.png)
+
+![Skärmdump av Defender-loggarna](dump2.png)
 
 ## Bonus 1 – VirusTotal Hash Lookup
 `vt-lookup.py` tar emot en SHA-256-hash, kontrollerar formatet och frågar
