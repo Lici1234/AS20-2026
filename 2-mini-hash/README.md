@@ -20,6 +20,11 @@ Lösenorden består av **11 siffror [0-9]**. Det ger 10^11 = 100 miljarder möjl
    ```
    `-m 0` = MD5, `-a 3` = mask-attack (brute force), `?d` = en siffra 0–9.
 
+Man kan också köra samma attack med skriptet:
+
+    chmod +x crack-hash.sh
+    ./crack-hash.sh my_passwords.txt
+
 ## Resultat
 Hashcat knäckte **10/10** lösenord på ca 5 minuter (CPU, i en VM).
 
